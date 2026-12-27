@@ -1,8 +1,8 @@
 # LG webOS Kids Recovery
 
-An unofficial, interactive helper for recovering a forgotten LG webOS Kids / Family Care PIN using LG's documented reset flow. It connects to a TV on your local network and offers English and Polish interfaces. It does not perform a factory reset.
+An unofficial helper for recovering a forgotten LG webOS Kids / Family Care PIN using LG's documented reset flow. It connects to a TV on your local network and offers English and Polish interfaces. It does not perform a factory reset.
 
-> This project is not affiliated with LG. It cannot see the TV screen and cannot guarantee that a given model or webOS version supports this flow. The guided mode asks you to verify the TV screen at the steps where blind input could select the wrong action.
+> This project is not affiliated with LG. It cannot see the TV screen and cannot guarantee that a given model or webOS version supports this flow. **Auto is the default and sends keys without asking**: it assumes the tested LG C3 layout and timing and can select unintended options on other TVs. Choose Auto Guided if you need to verify each step.
 
 ## Network requirements
 
@@ -24,14 +24,22 @@ pwsh -NoProfile -File ./LG-Kids-Pomoc.ps1 -AdresIP 192.168.1.100
 
 The launchers support Windows x86/x64/ARM64, macOS Intel/Apple Silicon, and Linux x86-64/ARM64. Linux and macOS bootstrap paths have not yet been tested on physical devices; OS version and runtime dependencies may matter. Windows 10/11 are the intended Windows versions. Please report platform-specific failures with OS version, architecture, and error text; do **not** post pairing keys, PINs, serial numbers, or IP addresses.
 
-## Guided reset
+## Modes
+
+After pairing, choose **Auto** (default), **Auto Guided**, or **Manual**.
+
+- **Auto** sends the C3 sequence without questions: open Family Care; press Up; send channel up/up/down/up and `0313`; press Up and OK after returning to Family Care; enter and confirm `0000`; and attempt to exit Kids with `0000`. It checks the foreground app at several stages, but cannot detect dialogs or confirm that the PIN was changed or Kids was disabled. Verify the result on the television.
+- **Auto Guided** asks you to verify the highlighted icon and each relevant TV screen. You may set a different four-digit PIN and choose a different navigation sequence.
+- **Manual** exposes remote buttons and individual reset steps.
+
+## Auto Guided
 
 1. Select **English** (default) or **Polski**, choose the TV, and approve the pairing prompt on its screen.
 2. Select **Guided automatic mode**. The helper opens **Family Care / Usage Monitoring** (`Monitoring użytkowania`).
 3. In the Family Care panel, **highlight the Reset Password icon** at the top without selecting it. On the TV used to develop this helper, one **Up** from the starting selection highlights it. Other TVs may differ: choose manual pointing or enter a custom arrow sequence. This is not the X on the webOS Kids home screen.
 4. Confirm the correct icon is highlighted. The helper sends **channel up, channel up, channel down, channel up**.
 5. Only when the TV displays the **master password** window, confirm it in the helper. It sends `0313`, the LG-documented master code.
-6. Follow the TV screen. If asked to enter a new PIN, the helper can send a chosen four-digit code such as `0000` and repeat it when prompted. On some versions the password instead resets to `0000` or `1234`. Verify the result on your TV, then turn off Kids if desired.
+6. If the TV returns to Family Care, choose that option in the helper. It presses Up to highlight Reset Password again, then asks you to confirm before pressing OK. Once the new-PIN window is visible, the helper can send a chosen four-digit PIN such as `0000` and repeat it when prompted. On some versions the password instead resets to `0000` or `1234`. Verify the result on your TV, then turn off Kids if desired.
 
 The helper does not know which screen is visible. If an expected dialog does not appear, answer **no** to stop instead of sending further keys. Manual mode provides navigation and remote buttons. Do not send the master code into an ordinary PIN dialog.
 
@@ -41,10 +49,11 @@ Komputer i wlaczony telewizor musza byc w **tej samej sieci lokalnej LAN**. Tele
 
 1. Rozpakuj paczke. Na Windows uruchom `Start-Windows.cmd` lub samodzielny EXE z wydania. Na macOS albo Debianie otworz Terminal w folderze programu i wpisz `sh ./start.sh`.
 2. Przy starcie wybierz **2 — Polski**, wybierz wykryty TV albo wpisz IP i zaakceptuj prosbe o polaczenie na telewizorze.
-3. Wybierz **Tryb automatyczny**. Program otworzy **Monitoring uzytkowania / Family Care**.
-4. W panelu Monitoringu **zaznacz u gory ikone „Resetuj haslo”**, ale nie wciskaj OK. Na testowanym telewizorze jedna strzalka w gore wystarczala do jej zaznaczenia. Jesli u Ciebie jest inaczej, uzyj wlasnej sekwencji strzalek albo zaznacz ja recznie. Nie chodzi o X na glownym ekranie webOS Kids.
-5. Potwierdz zaznaczenie ikony. Program wysle kolejno **kanal w gore, w gore, w dol, w gore**. Gdy wyswietli sie okno **hasla glownego**, potwierdz to w programie; wysle wtedy `0313`.
-6. Postepuj wedlug tego, co pokazuje TV. Jesli prosi o nowe haslo, program moze wpisac i powtorzyc wybrany PIN, np. `0000`. W innych wersjach PIN moze zostac przywrocony do `0000` lub `1234`. Sprawdz wynik na TV i wylacz Kids, jesli chcesz.
+3. Wybierz **Auto**, **Auto Guided** albo **Manual**. Domyslny tryb Auto wysyla cala sekwencje bez pytan: zaklada uklad i czas dzialania testowanego LG C3, ustawia PIN `0000` i probuje wyjsc z Kids. Program nie widzi ekranu, wiec na innym modelu lub przy opoznieniu moze wybrac niewlasciwa opcje. Jesli chcesz kontrolowac kolejne ekrany, wybierz **Auto Guided**.
+4. W trybie Auto Guided program otworzy **Monitoring uzytkowania / Family Care**.
+5. W panelu Monitoringu **zaznacz u gory ikone „Resetuj haslo”**, ale nie wciskaj OK. Na testowanym telewizorze jedna strzalka w gore wystarczala do jej zaznaczenia. Jesli u Ciebie jest inaczej, uzyj wlasnej sekwencji strzalek albo zaznacz ja recznie. Nie chodzi o X na glownym ekranie webOS Kids.
+6. Potwierdz zaznaczenie ikony. Program wysle kolejno **kanal w gore, w gore, w dol, w gore**. Gdy wyswietli sie okno **hasla glownego**, potwierdz to w programie; wysle wtedy `0313`.
+7. Jesli po `0313` TV wroci do Monitoringu, wybierz odpowiednia opcje w programie. Wysle ponownie strzalke w gore, poprosi o sprawdzenie zaznaczenia i nacisnie OK. Gdy pojawi sie okno nowego hasla, moze wpisac i powtorzyc wybrany PIN, np. `0000`. Sprawdz wynik na TV i wylacz Kids, jesli chcesz.
 
 Program nie widzi ekranu. Jesli oczekiwane okno sie nie pojawi, odpowiedz **nie**, aby zatrzymac sekwencje. Nie wpisuj kodu glownego do zwyklego okna PIN-u.
 

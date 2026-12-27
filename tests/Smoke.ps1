@@ -12,10 +12,12 @@ $mock = @'
 Add-Type -TypeDefinition @"
 using System;
 public sealed class LgKidsClient : IDisposable {
+ bool kids;
  public LgKidsClient(string ip) {}
  public void Connect() { Console.WriteLine("MOCK:CONNECT"); }
  public void OpenFamily() { Console.WriteLine("MOCK:FAMILY"); }
- public void Button(string button) { Console.WriteLine("MOCK:" + button); }
+ public string Foreground() { return kids ? "com.webos.app.kidshome" : "com.webos.app.familycare"; }
+ public void Button(string button) { Console.WriteLine("MOCK:" + button); if (button == "BACK") kids = true; }
  public void Dispose() {}
 }
 "@
@@ -39,14 +41,18 @@ try {
         if ($process.ExitCode -ne 0) { throw "Mock exited $($process.ExitCode): $stderr" }
         return $stdout
     }
-    $result = Run-Mock @('2','1','t','1','t','t','1','0000','t','t','t','0')
+    $result = Run-Mock @('2','2','t','1','t','t','2','t','t','0000','t','t','t','0')
     $actual = @([regex]::Matches($result, 'MOCK:([A-Z0-9]+)') | ForEach-Object { $_.Groups[1].Value }) -join ','
-    $expected = 'CONNECT,FAMILY,UP,CHANNELUP,CHANNELUP,CHANNELDOWN,CHANNELUP,0,3,1,3,0,0,0,0,ENTER,0,0,0,0,ENTER'
+    $expected = 'CONNECT,FAMILY,UP,CHANNELUP,CHANNELUP,CHANNELDOWN,CHANNELUP,0,3,1,3,UP,ENTER,0,0,0,0,ENTER,0,0,0,0,ENTER'
     if ($actual -ne $expected) { throw "Unexpected guided sequence: $actual" }
-    $cancel = Run-Mock @('1','1','y','1','y','n','0')
+    $cancel = Run-Mock @('1','2','y','1','y','n','0')
     $actualCancel = @([regex]::Matches($cancel, 'MOCK:([A-Z0-9]+)') | ForEach-Object { $_.Groups[1].Value }) -join ','
     if ($actualCancel -ne 'CONNECT,FAMILY,UP,CHANNELUP,CHANNELUP,CHANNELDOWN,CHANNELUP') { throw "Cancellation sent unexpected keys: $actualCancel" }
-    Write-Output 'PASS: guided sequence and cancellation; no TV contacted.'
+    $auto = Run-Mock @('1','','0')
+    $actualAuto = @([regex]::Matches($auto, 'MOCK:([A-Z0-9]+)') | ForEach-Object { $_.Groups[1].Value }) -join ','
+    $expectedAuto = 'CONNECT,FAMILY,UP,CHANNELUP,CHANNELUP,CHANNELDOWN,CHANNELUP,0,3,1,3,UP,ENTER,0,0,0,0,ENTER,0,0,0,0,ENTER,BACK,UP,UP,ENTER,0,0,0,0,ENTER'
+    if ($actualAuto -ne $expectedAuto) { throw "Unexpected automatic sequence: $actualAuto" }
+    Write-Output 'PASS: automatic and guided sequences and cancellation; no TV contacted.'
 } finally {
     if (Test-Path -LiteralPath $file) { Remove-Item -LiteralPath $file -Force }
 }
