@@ -1,8 +1,18 @@
 # LG webOS Kids Recovery
 
+Created by **Paweł Potoniec** · [pawelpotoniec.pl](https://www.pawelpotoniec.pl)
+
 An unofficial helper for recovering a forgotten LG webOS Kids / Family Care PIN using LG's documented reset flow. It connects to a TV on your local network and offers English and Polish interfaces. It does not perform a factory reset.
 
 > This project is not affiliated with LG. It cannot see the TV screen and cannot guarantee that a given model or webOS version supports this flow. **Auto is the default and sends keys without asking**: it assumes the tested LG C3 layout and timing and can select unintended options on other TVs. Choose Auto Guided if you need to verify each step.
+
+## When this tool may help
+
+This project grew out of a real recovery attempt on an **LG OLED65C32LA (C3)**. webOS Kids was active, its PIN was forgotten, and attempting to open normal TV settings displayed a message equivalent to **“This function is temporarily unavailable.”** As a result, LG's standard instructions were difficult to follow: they assume you can reach the Family Care password-reset control.
+
+The TV could still pair with a local network remote. Opening **Family Care / Usage Monitoring** directly made it possible to reach its **Reset Password** control. On that TV, one Up highlighted the control; channel up/up/down/up opened the master-password window. After entering `0313`, the TV returned to the Family Care screen. Up and OK opened the new-password flow, where a new PIN was entered and confirmed. The owner verified that a new PIN was set. The exact menu, navigation and default PIN can differ by webOS version.
+
+Use this helper when you own or manage an LG webOS TV, have forgotten the Kids / Family Care PIN, can pair a local remote and need help reaching LG's documented reset flow. **It is not a guaranteed unlock tool.** Pairing, app access or the reset sequence can be blocked or differ on another TV. The full Auto sequence has been tested with a simulated TV, not end-to-end on physical hardware; the documented recovery was performed interactively on the C3.
 
 ## Network requirements
 
@@ -45,17 +55,25 @@ The helper does not know which screen is visible. If an expected dialog does not
 
 ## Polska instrukcja
 
-Komputer i wlaczony telewizor musza byc w **tej samej sieci lokalnej LAN**. Telewizor moze byc polaczony przez Wi-Fi, a komputer kablem, jesli oba sa w tej samej sieci. Siec goscinna, izolacja urzadzen albo zapora moga blokowac polaczenie. Program probuje wykryc LG przez SSDP; jesli nie znajdzie urzadzenia, podaj jego adres IPv4, np. z listy urzadzen routera. Port TCP 3001 telewizora musi byc dostepny.
+### Kiedy warto użyć programu
 
-1. Rozpakuj paczke. Na Windows uruchom `Start-Windows.cmd` lub samodzielny EXE z wydania. Na macOS albo Debianie otworz Terminal w folderze programu i wpisz `sh ./start.sh`.
-2. Przy starcie wybierz **2 — Polski**, wybierz wykryty TV albo wpisz IP i zaakceptuj prosbe o polaczenie na telewizorze.
-3. Wybierz **Auto**, **Auto Guided** albo **Manual**. Domyslny tryb Auto wysyla cala sekwencje bez pytan: zaklada uklad i czas dzialania testowanego LG C3, ustawia PIN `0000` i probuje wyjsc z Kids. Program nie widzi ekranu, wiec na innym modelu lub przy opoznieniu moze wybrac niewlasciwa opcje. Jesli chcesz kontrolowac kolejne ekrany, wybierz **Auto Guided**.
-4. W trybie Auto Guided program otworzy **Monitoring uzytkowania / Family Care**.
-5. W panelu Monitoringu **zaznacz u gory ikone „Resetuj haslo”**, ale nie wciskaj OK. Na testowanym telewizorze jedna strzalka w gore wystarczala do jej zaznaczenia. Jesli u Ciebie jest inaczej, uzyj wlasnej sekwencji strzalek albo zaznacz ja recznie. Nie chodzi o X na glownym ekranie webOS Kids.
-6. Potwierdz zaznaczenie ikony. Program wysle kolejno **kanal w gore, w gore, w dol, w gore**. Gdy wyswietli sie okno **hasla glownego**, potwierdz to w programie; wysle wtedy `0313`.
-7. Jesli po `0313` TV wroci do Monitoringu, wybierz odpowiednia opcje w programie. Wysle ponownie strzalke w gore, poprosi o sprawdzenie zaznaczenia i nacisnie OK. Gdy pojawi sie okno nowego hasla, moze wpisac i powtorzyc wybrany PIN, np. `0000`. Sprawdz wynik na TV i wylacz Kids, jesli chcesz.
+Program powstał podczas próby odzyskania dostępu do telewizora **LG OLED65C32LA (C3)**. Włączony był webOS Kids, kod PIN został zapomniany, a próba wejścia do zwykłych ustawień kończyła się komunikatem **„Funkcja tymczasowo niedostępna”**. Instrukcja LG zakładała dostęp do panelu Family Care, którego nie dało się wtedy otworzyć zwykłą drogą.
 
-Program nie widzi ekranu. Jesli oczekiwane okno sie nie pojawi, odpowiedz **nie**, aby zatrzymac sekwencje. Nie wpisuj kodu glownego do zwyklego okna PIN-u.
+Telewizor pozwolił jednak sparować pilota przez sieć. Bezpośrednie otwarcie **Monitoringu użytkowania / Family Care** umożliwiło przejście do ikony **„Resetuj hasło”**. Na tym modelu jedna strzałka w górę ją zaznaczała, a sekwencja kanałów góra/góra/dół/góra otwierała okno hasła głównego. Po wpisaniu `0313` ekran wrócił do Monitoringu; kolejne **góra i OK** otworzyły ustawianie nowego PIN-u. Nowy kod został wpisany i potwierdzony przez właściciela. Układ i zachowanie innych wersji webOS mogą się różnić.
+
+Użyj narzędzia, jeśli zarządzasz swoim telewizorem LG, nie znasz PIN-u Kids / Family Care, możesz sparować z nim pilota sieciowego i potrzebujesz pomocy w przejściu oficjalnej procedury LG. **Program nie gwarantuje odblokowania.** Pełny tryb Auto sprawdzono na symulowanym TV; na fizycznym C3 procedurę wykonano interaktywnie.
+
+Komputer i włączony telewizor muszą być w **tej samej sieci lokalnej LAN**. Telewizor może być połączony przez Wi-Fi, a komputer kablem, jeśli oba są w tej samej sieci. Sieć gościnna, izolacja urządzeń albo zapora mogą blokować połączenie. Program próbuje wykryć LG przez SSDP; jeśli nie znajdzie urządzenia, podaj jego adres IPv4, np. z listy urządzeń routera. Port TCP 3001 telewizora musi być dostępny.
+
+1. Rozpakuj paczkę. Na Windows uruchom `Start-Windows.cmd` lub samodzielny EXE z wydania. Na macOS albo Debianie otwórz Terminal w folderze programu i wpisz `sh ./start.sh`.
+2. Przy starcie wybierz **2 — Polski**, wybierz wykryty TV albo wpisz IP i zaakceptuj prośbę o połączenie na telewizorze.
+3. Wybierz **Auto**, **Auto Guided** albo **Manual**. Domyślny tryb Auto wysyła całą sekwencję bez pytań: zakłada układ i czas działania testowanego LG C3, ustawia PIN `0000` i próbuje wyjść z Kids. Program nie widzi ekranu, więc na innym modelu lub przy opóźnieniu może wybrać niewłaściwą opcję. Jeśli chcesz kontrolować kolejne ekrany, wybierz **Auto Guided**.
+4. W trybie Auto Guided program otworzy **Monitoring użytkowania / Family Care**.
+5. W panelu Monitoringu **zaznacz u góry ikonę „Resetuj hasło”**, ale nie wciskaj OK. Na testowanym telewizorze jedna strzałka w górę wystarczała do jej zaznaczenia. Jeśli u Ciebie jest inaczej, użyj własnej sekwencji strzałek albo zaznacz ją ręcznie. Nie chodzi o X na głównym ekranie webOS Kids.
+6. Potwierdź zaznaczenie ikony. Program wyśle kolejno **kanał w górę, w górę, w dół, w górę**. Gdy wyświetli się okno **hasła głównego**, potwierdź to w programie; wyśle wtedy `0313`.
+7. Jeśli po `0313` TV wróci do Monitoringu, wybierz odpowiednią opcję w programie. Wyśle ponownie strzałkę w górę, poprosi o sprawdzenie zaznaczenia i naciśnie OK. Gdy pojawi się okno nowego hasła, może wpisać i powtórzyć wybrany PIN, np. `0000`. Sprawdź wynik na TV i wyłącz Kids, jeśli chcesz.
+
+Program nie widzi ekranu. Jeśli oczekiwane okno się nie pojawi, odpowiedz **nie**, aby zatrzymać sekwencję. Nie wpisuj kodu głównego do zwykłego okna PIN-u.
 
 ## Privacy and security
 
@@ -67,4 +85,4 @@ LG's documented PIN procedure: [LG support](https://www.lg.com/pl/wsparcie/infor
 
 ## License and attribution
 
-Copyright (c) 2026 Paweł Potoniec. Released under the [MIT License](LICENSE). Copies or substantial portions of the software must retain the copyright notice and permission notice. MIT permits commercial use and does not require the author's name to appear in an application's user interface.
+Created by [Paweł Potoniec](https://www.pawelpotoniec.pl). Copyright (c) 2026 Paweł Potoniec. Released under the [MIT License](LICENSE). Copies or substantial portions of the software must retain the copyright notice and permission notice. MIT permits commercial use and does not require the author's name to appear in an application's user interface.
