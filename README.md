@@ -38,7 +38,7 @@ The launchers support Windows x86/x64/ARM64, macOS Intel/Apple Silicon, and Linu
 
 After pairing, choose **Auto** (default), **Auto Guided**, or **Manual**.
 
-- **Auto** sends the C3 sequence without questions: open Family Care; press Up; send channel up/up/down/up and `0313`; press Up and OK after returning to Family Care; enter and confirm `0000`; and attempt to exit Kids with `0000`. It checks the foreground app at several stages, but cannot detect dialogs or confirm that the PIN was changed or Kids was disabled. Verify the result on the television.
+- **Auto** sends the sequence without questions: open Family Care; press Up; send channel up/up/down/up and `0313`; then send Right, OK, Up three times, OK, `0000`, OK and Home, waiting one second after each of those keys. The intended PIN after a successful reset is `0000`. The app cannot see dialogs or verify that the PIN changed or Kids was disabled; check both on the TV. The sequence depends on the TV layout and may behave differently on other models.
 - **Auto Guided** asks you to verify the highlighted icon and each relevant TV screen. You may set a different four-digit PIN and choose a different navigation sequence.
 - **Manual** exposes remote buttons and individual reset steps.
 
@@ -67,7 +67,7 @@ Komputer i włączony telewizor muszą być w **tej samej sieci lokalnej LAN**. 
 
 1. Rozpakuj paczkę. Na Windows uruchom `Start-Windows.cmd` lub samodzielny EXE z wydania. Na macOS albo Debianie otwórz Terminal w folderze programu i wpisz `sh ./start.sh`.
 2. Przy starcie wybierz **2 — Polski**, wybierz wykryty TV albo wpisz IP i zaakceptuj prośbę o połączenie na telewizorze.
-3. Wybierz **Auto**, **Auto Guided** albo **Manual**. Domyślny tryb Auto wysyła całą sekwencję bez pytań: zakłada układ i czas działania testowanego LG C3, ustawia PIN `0000` i próbuje wyjść z Kids. Program nie widzi ekranu, więc na innym modelu lub przy opóźnieniu może wybrać niewłaściwą opcję. Jeśli chcesz kontrolować kolejne ekrany, wybierz **Auto Guided**.
+3. Wybierz **Auto**, **Auto Guided** albo **Manual**. Domyślny tryb Auto wysyła sekwencję bez pytań: po kodzie `0313` naciska PRAWO, OK, trzy razy GÓRA, OK, `0000`, OK i HOME, z sekundową przerwą po każdym z tych przycisków. Jeśli reset się powiedzie, docelowy PIN to `0000`; sprawdź na telewizorze, czy działa i czy Kids jest wyłączony. Program nie widzi ekranu, więc na innym modelu lub przy opóźnieniu może wybrać niewłaściwą opcję. Jeśli chcesz kontrolować kolejne ekrany, wybierz **Auto Guided**.
 4. W trybie Auto Guided program otworzy **Monitoring użytkowania / Family Care**.
 5. W panelu Monitoringu **zaznacz u góry ikonę „Resetuj hasło”**, ale nie wciskaj OK. Na testowanym telewizorze jedna strzałka w górę wystarczała do jej zaznaczenia. Jeśli u Ciebie jest inaczej, użyj własnej sekwencji strzałek albo zaznacz ją ręcznie. Nie chodzi o X na głównym ekranie webOS Kids.
 6. Potwierdź zaznaczenie ikony. Program wyśle kolejno **kanał w górę, w górę, w dół, w górę**. Gdy wyświetli się okno **hasła głównego**, potwierdź to w programie; wyśle wtedy `0313`.

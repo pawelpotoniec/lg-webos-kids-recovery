@@ -250,6 +250,7 @@ $text = @{
   opening='Opening Family Care (Usage Monitoring)...'; openerror='The TV could not open Family Care: {0}'
   opencheck='Is Family Care visible and ready to select Reset Password? (y/n)'; nav='Highlight the reset icon: [1] one UP (default)  [2] manual cursor  [3] custom arrows  [0] cancel'; navprompt='Your choice'; custom='Enter arrows separated by spaces, e.g. UP UP RIGHT'; invalid='Invalid sequence. Allowed: UP DOWN LEFT RIGHT (maximum 20 keys).'
   manualplace='Highlight Reset Password / Back in Family Care using the TV remote, without pressing OK.'
+  resetnotice='The PIN may have reset to 0000. Check the TV and try exiting Kids Mode. The app cannot verify the PIN.'
   selected='Is the correct reset icon highlighted on the TV? (y/n)'; channels='Sending CHANNEL UP, UP, DOWN, UP...'; mastercheck='Is the MASTER PASSWORD entry window visible? (y/n)'; master='Sending the LG master code 0313...'
   after='On the TV: [1] New PIN entry is open  [2] Returned to Family Care  [3] Reset finished  [0] Cancel'; pin='Enter the new four-digit PIN (default 0000)'; invalidpin='The PIN must contain exactly four digits.'
   reselect='Highlighting Reset Password again with UP...'; pinwindow='Is the new-PIN entry window visible? (y/n)'
@@ -269,6 +270,7 @@ $text = @{
   opening='Otwieram Monitoring uzytkowania (Family Care)...'; openerror='Telewizor nie otworzyl Monitoringu: {0}'
   opencheck='Czy widzisz Monitoring i mozesz zaznaczyc Resetuj haslo? (t/n)'; nav='Zaznaczanie ikony resetu: [1] raz GORA (domyslnie)  [2] recznie kursorem  [3] wlasne strzalki  [0] anuluj'; navprompt='Wybor'; custom='Podaj strzalki oddzielone spacjami, np. GORA GORA PRAWO'; invalid='Nieprawidlowa sekwencja. Dozwolone: GORA DOL LEWO PRAWO (maks. 20).'
   manualplace='Zaznacz na TV Resetuj haslo / Wstecz w Monitoringu, bez naciskania OK.'
+  resetnotice='PIN mogl zostac zresetowany do 0000. Sprawdz TV i sprobuj wyjsc z Kids Mode. Program nie moze potwierdzic PIN-u.'
   selected='Czy wlasciwa ikona resetu jest zaznaczona na TV? (t/n)'; channels='Wysylam KANAL GORA, GORA, DOL, GORA...'; mastercheck='Czy widzisz okno HASLA GLOWNEGO? (t/n)'; master='Wysylam kod glowny LG 0313...'
   after='Na TV: [1] Otwarte nowe haslo  [2] Powrot do Monitoringu  [3] Reset zakonczony  [0] Anuluj'; pin='Podaj nowy czterocyfrowy PIN (domyslnie 0000)'; invalidpin='PIN musi zawierac dokladnie cztery cyfry.'
   reselect='Zaznaczam Resetuj haslo ponownie strzalka GORA...'; pinwindow='Czy widzisz okno wpisania nowego PIN-u? (t/n)'
@@ -310,34 +312,13 @@ function Invoke-Auto {
     Send-Channels
     Start-Sleep -Seconds 1
     Send-Digits '0313'
+    Write-Host $t.resetnotice -ForegroundColor Yellow
     Start-Sleep -Seconds 2
-    if (-not (Test-FamilyForeground)) { Write-Host $t.autostop -ForegroundColor Red; return }
-    $client.Button('UP')
-    $client.Button('ENTER')
-    Start-Sleep -Seconds 1
-    if (-not (Test-FamilyForeground)) { Write-Host $t.autostop -ForegroundColor Red; return }
-    Send-Digits '0000'
-    $client.Button('ENTER')
-    Start-Sleep -Seconds 1
-    if (-not (Test-FamilyForeground)) { Write-Host $t.autostop -ForegroundColor Red; return }
-    Send-Digits '0000'
-    $client.Button('ENTER')
-    Start-Sleep -Seconds 2
-    $front = $client.Foreground()
-    if ($front -eq 'com.webos.app.familycare') {
-        $client.Button('BACK')
-        Start-Sleep -Seconds 2
-        $front = $client.Foreground()
+    foreach ($key in @('RIGHT','ENTER','UP','UP','UP','ENTER','0','0','0','0','ENTER','HOME')) {
+        $client.Button($key)
+        Start-Sleep -Seconds 1
     }
-    if ($front -ne 'com.webos.app.kidshome') { Write-Host $t.autoexitmanual -ForegroundColor Yellow; return }
-    Write-Host $t.autoexit
-    $client.Button('UP')
-    $client.Button('UP')
-    $client.Button('ENTER')
-    Start-Sleep -Seconds 1
-    Send-Digits '0000'
-    $client.Button('ENTER')
-    Write-Host $t.autofinish -ForegroundColor Yellow
+    Invoke-Manual
 }
 function Invoke-Guided {
     Show-Header $t.title
@@ -366,6 +347,7 @@ function Invoke-Guided {
     if (-not (Confirm-Tv $t.mastercheck)) { Write-Host $t.canceled; return }
     Write-Host $t.master
     Send-Digits '0313'
+    Write-Host $t.resetnotice -ForegroundColor Yellow
     Write-Host $t.after
     $step = Read-Host $t.navprompt
     if ($step -eq '2') {
@@ -459,3 +441,6 @@ try {
     Write-Host $t.failhint
 } finally { if ($null -ne $client) { $client.Dispose() } }
 if ($exitCode -ne 0) { exit $exitCode }
+
+
+

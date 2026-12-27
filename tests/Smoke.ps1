@@ -48,9 +48,9 @@ try {
     $cancel = Run-Mock @('1','2','y','1','y','n','0')
     $actualCancel = @([regex]::Matches($cancel, 'MOCK:([A-Z0-9]+)') | ForEach-Object { $_.Groups[1].Value }) -join ','
     if ($actualCancel -ne 'CONNECT,FAMILY,UP,CHANNELUP,CHANNELUP,CHANNELDOWN,CHANNELUP') { throw "Cancellation sent unexpected keys: $actualCancel" }
-    $auto = Run-Mock @('1','','0')
+    $auto = Run-Mock @('1','','MENU','0')
     $actualAuto = @([regex]::Matches($auto, 'MOCK:([A-Z0-9]+)') | ForEach-Object { $_.Groups[1].Value }) -join ','
-    $expectedAuto = 'CONNECT,FAMILY,UP,CHANNELUP,CHANNELUP,CHANNELDOWN,CHANNELUP,0,3,1,3,UP,ENTER,0,0,0,0,ENTER,0,0,0,0,ENTER,BACK,UP,UP,ENTER,0,0,0,0,ENTER'
+    $expectedAuto = 'CONNECT,FAMILY,UP,CHANNELUP,CHANNELUP,CHANNELDOWN,CHANNELUP,0,3,1,3,RIGHT,ENTER,UP,UP,UP,ENTER,0,0,0,0,ENTER,HOME'
     if ($actualAuto -ne $expectedAuto) { throw "Unexpected automatic sequence: $actualAuto" }
     Write-Output 'PASS: automatic and guided sequences and cancellation; no TV contacted.'
 } finally {
