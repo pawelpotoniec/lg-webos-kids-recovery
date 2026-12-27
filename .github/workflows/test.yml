@@ -1,0 +1,30 @@
+name: Smoke tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  smoke:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test guided flow with PowerShell 7
+        shell: pwsh
+        run: ./tests/Smoke.ps1
+      - name: Test Windows PowerShell 5.1
+        if: runner.os == 'Windows'
+        shell: powershell
+        run: ./tests/Smoke.ps1
+      - name: Build Windows launcher
+        if: runner.os == 'Windows'
+        shell: cmd
+        run: windows\build-exe.cmd
+      - name: Check shell launcher syntax
+        if: runner.os != 'Windows'
+        shell: sh
+        run: sh -n start.sh && sh -n Start-macOS.command
